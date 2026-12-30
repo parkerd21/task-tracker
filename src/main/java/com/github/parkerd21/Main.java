@@ -8,7 +8,19 @@ public class Main
     TaskService taskService = new TaskService(taskRepository);
     CommandParser commandParser = new CommandParser(taskService);
     
-    int exitCode = commandParser.execute(args);
-    System.exit(exitCode);
+    try
+    {
+      commandParser.execute(args);
+    }
+    catch (IllegalArgumentException e)
+    {
+      System.err.println("Invalid error: " + e.getMessage());
+      System.exit(2);
+    }
+    catch (Exception e)
+    {
+      System.err.println("Unexpected error: " + e.getMessage());
+      System.exit(1);
+    }
   }
 }

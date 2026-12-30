@@ -9,29 +9,28 @@ public class CommandParser
     this.taskService = taskService;
   }
 
-  public int execute(String[] args)
+  public void execute(String[] args)
   {
-    if (args.length == 0)
+    if (args == null || args.length == 0)
     {
-      System.err.println("Error: No task provided");
+      throw new IllegalArgumentException("No arguments provided");
     }
     
     String action = args[0].toLowerCase();
 
     switch(action)
     {
-      case "add" -> 
-      {
-        taskService.addTask(args[1]); 
-        return 0;
-      }
-
+      case "add" -> handleAdd(args);
       default ->
       {
-        System.out.println("Action not recognized. Please try again");
-        return 1;
+        throw new IllegalArgumentException("Action not recognized. Please try again");
       }
     }
   }
-  
+
+  private void handleAdd(String[] args)
+  {
+    if (args.length < 2)
+      throw new IllegalArgumentException("Missing argument. Usage: add <description>");
+  }
 }
