@@ -18,7 +18,7 @@ public class CommandParserTest {
   CommandParser commandParser;
   
   @Test
-  public void testExecute_add_nullArgs_throwsException()
+  public void testExecute_nullArgs_throwsException()
   {
     IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> commandParser.execute(null));
     
@@ -26,7 +26,7 @@ public class CommandParserTest {
   }
 
   @Test
-  public void testExecute_add_emptyArgs_throwsException()
+  public void testExecute_emptyArgs_throwsException()
   {
     IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> commandParser.execute(new String[]{}));
     
