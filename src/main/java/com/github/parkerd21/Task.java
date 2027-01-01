@@ -8,7 +8,7 @@ public class Task
 {
   public enum Status 
   {
-    NOT_DONE,
+    TO_DO,
     IN_PROGRESS,
     DONE
   }
@@ -25,7 +25,7 @@ public class Task
     this.description = description;
     createdAt = LocalDateTime.now();
     updatedAt = LocalDateTime.from(createdAt);
-    status = Status.NOT_DONE;
+    status = Status.TO_DO;
   }
 
   public String getId()

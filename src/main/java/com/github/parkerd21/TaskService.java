@@ -15,6 +15,7 @@ public class TaskService
   public void addTask(String description)
   {
     Task task = new Task(description);
+    taskRepository.addTask(task);
   }
 
 }
